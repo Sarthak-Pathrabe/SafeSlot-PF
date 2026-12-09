@@ -1,0 +1,55 @@
+# External installers and tools
+/02_downloads/
+/03_tools/
+
+# Private administrative records
+/00_admin/correspondence/
+/00_admin/proposal/
+/00_admin/planning/
+/00_admin/guide_feedback/
+
+# Host-specific information
+/01_environment/system_info/
+/01_environment/configuration/
+
+# External repositories and documents
+/04_references/
+
+# Generated build files and local artifacts
+/fpga/build/
+/sim/waveforms/
+/logs/
+/backups/
+/releases/
+/submission/
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Simulation outputs
+obj_dir/
+work/
+*.vcd
+*.fst
+*.wlf
+
+# Compiled files and images
+*.o
+*.so
+*.iso
+*.img
+
+# Credentials and licenses
+*.lic
+license.dat
+.env
+*.pem
+*.key
+
+# Temporary files
+*.swp
+*.tmp
+*~
