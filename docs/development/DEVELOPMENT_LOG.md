@@ -1,38 +1,51 @@
 # SafeSlot-PF Development Log
 
-## Session 001 - 9 December 2026
+## Milestone 001 - Project initialization
 
-### Objectives
+Date: 9 December 2026
 
-- Inspect host system.
-- Establish permanent project workspace.
-- Preserve initial project evidence.
-- Prepare version control and environment records.
+Completed:
+- Development workspace initialized.
+- Version control established.
+- Preliminary project architecture recorded.
+- Target hardware and development flow identified.
 
-### Completed Checks
+## Milestone 002 - Development environment validation
 
-- Host system inspected.
-- Project directory hierarchy created.
-- System information report copied.
-- SHA-256 integrity check passed.
-- License directory permissions verified as 700.
-- Master project planning PDF placed in workspace.
+Date: 24 December 2026
 
-### Current Risks
+Completed:
+- Libero SoC 2026.1 installation and runtime validation.
+- Local license server verification.
+- RTL simulation and synthesis tool verification.
+- FPGA implementation and programming interface validation.
+- Physical FPGA programming demonstrated.
+- IP generation and subsystem synthesis verification.
+- Local IP catalog and offline synthesis verification.
+- MSS Configurator application startup verification.
 
-- Limited physical RAM.
-- Ubuntu point-release compatibility not yet confirmed.
-- Libero license not yet verified.
-- FPGA reference design not yet built.
-- Hardware verification pending.
+These activities establish development tool readiness.
+They do not constitute implementation or validation
+of the final SafeSlot-PF protection architecture.
 
-### Evidence
+## Current Development Stage
 
-- 01_environment/system_info/SafeSlot-PF_system_info.txt
-- 01_environment/manifests/system_info.sha256
-- 00_admin/planning/SafeSlot-PF_Full_Plan_and_Progress_Tracker.pdf
+Phase 1 - Development environment and SoC baseline.
 
-### Next Action
+Remaining:
+- Select a compatible official Discovery Kit reference design.
+- Generate and verify the board-specific MSS configuration.
+- Establish the RISC-V software and Linux environment.
+- Verify fabric interfaces, DDR access and interrupt routing.
+- Establish processor-to-fabric register communication.
 
-Complete workspace configuration and Git verification.
-Prepare system dependencies after workspace approval.
+## Implementation Status
+
+The SafeSlot-PF accelerator, memory supervisor,
+fault containment and recovery logic remain pending.
+
+## Next Milestone
+
+Establish the official PolarFire SoC hardware and
+software baseline before implementing the protection
+and recovery architecture.

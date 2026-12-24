@@ -1,91 +1,122 @@
 # SafeSlot-PF
 
-## Project Title
+### Hardware-Enforced Memory Isolation and Fault Recovery for FPGA Accelerators
 
-Hardware-Enforced Memory Isolation and Fault Recovery
-for FPGA Accelerators
+## Project Information
 
-## Team and Competition
+- **Team:** Qbit
+- **Competition:** Microchip PolarFire FPGA Design Contest 2026
+- **Track:** Track 1 - PolarFire SoC Discovery Kit
+- **Platform:** PolarFire SoC FPGA
 
-- Team: Qbit
-- Microchip PolarFire FPGA Design Contest 2026
-- Track 1: PolarFire SoC Discovery Kit
+## Project Overview
 
-## Objective
+SafeSlot-PF aims to develop a hardware-based memory protection
+and fault recovery framework for FPGA accelerators operating
+within a heterogeneous processor-FPGA system.
 
-Implement a hardware supervisor that enforces job-scoped
-memory access permissions for an FPGA accelerator,
-detects invalid AXI transactions, records faults,
-and enables controlled local recovery without rebooting Linux.
+The proposed architecture places a hardware supervisor in the
+accelerator's memory access path to validate AXI transactions,
+enforce job-specific memory permissions, detect unauthorized
+accesses and support controlled local recovery.
+
+The objective is to contain accelerator faults while maintaining
+processor and operating-system availability wherever safe
+transaction draining and recovery are possible.
+
+## Proposed System Architecture
+
+![SafeSlot-PF System Architecture](SafeSlot-PF_block_diagram.png)
+
+## Proposed Key Features
+
+- Hardware-enforced memory region isolation.
+- Job-specific read and write permissions.
+- AXI transaction and burst validation.
+- Transfer quota and job lease enforcement.
+- Hardware fault detection and reporting.
+- Controlled accelerator isolation and recovery.
+- RISC-V processor and FPGA fabric integration.
+- Quantitative verification and performance evaluation.
 
 ## Target Hardware
 
-- PolarFire SoC Discovery Kit
-- MPFS095T device family
-- RISC-V Microprocessor Subsystem
-- FPGA fabric
+| Component | Specification |
+|---|---|
+| Development board | PolarFire SoC Discovery Kit |
+| FPGA device | MPFS095T-1FCSG325E |
+| Processor subsystem | RISC-V MSS |
+| Memory | On-board DDR4 |
+| Programming interface | Embedded FlashPro5 / JTAG |
 
-## Host Environment
+## Development Environment
 
-- Ubuntu 24.04.4 LTS
-- AMD Ryzen 5 2500U
-- 4 CPU cores and 8 threads
-- 6.7 GiB usable RAM
-- 4 GiB swap
-- 378 GiB available storage at initial inspection
-- Native ext4 filesystem
+| Tool | Version / Status |
+|---|---|
+| Host operating system | Ubuntu 24.04 LTS |
+| Libero SoC | 2026.1 |
+| PolarFire SoC MSS Configurator | 2026.1 |
+| QuestaSim Pro Microchip Edition | 2025.3 |
+| Synplify Pro | Y-2026.03M |
+| Verilator | 5.020 |
+| Hardware description language | Verilog |
+| Version control | Git |
+| RISC-V toolchain | Pending baseline verification |
+| Discovery Kit reference design | Release selection pending |
 
-## Development Tools
-
-- Libero SoC v2026.1: Planned
-- Discovery reference design v2026.10: Planned
-- Verilator 5.020: Detected
-- Python 3.12.3: Detected
-- Git 2.43.0: Detected
-
-Vendor tool compatibility remains to be verified.
-
-## Directory Structure
+## Planned Repository Structure
 
 | Directory | Purpose |
 |---|---|
-| 00_admin | Planning and administration |
-| 01_environment | Environment records and manifests |
-| 02_downloads | Installers and downloaded archives |
-| 03_tools | Dedicated tool installations |
-| 04_references | Manuals and reference designs |
-| 05_design | Architecture and specifications |
-| rtl | Hardware source code |
-| sim | Simulation and verification |
-| fpga | FPGA implementation |
-| sw | Firmware and Linux software |
-| scripts | Automation and build scripts |
-| logs | Execution and diagnostic logs |
-| results | Verification and measurement evidence |
-| docs | Technical documentation |
-| releases | Known-good build artifacts |
-| submission | Contest deliverables |
-| backups | Local recovery snapshots |
+| 01_environment | Development toolchain requirements |
+| 05_design | Architecture and interface specifications |
+| rtl | Custom hardware source code |
+| sim | Testbenches and verification models |
+| fpga | FPGA build scripts and constraints |
+| sw | Embedded software and Linux integration |
+| scripts | Build and verification automation |
+| docs | Technical documentation and evaluation results |
 
-## Development Rules
+Directories and implementation files will be published as
+their respective development milestones are reached.
 
-1. Verify every checkpoint before proceeding.
-2. Record exact tool and dependency versions.
-3. Preserve build and verification evidence.
-4. Never commit license files or credentials.
-5. Do not claim hardware verification without board evidence.
-6. Record technical decisions and limitations.
-7. Preserve known-good builds before major changes.
+## Development Status
 
-## Master Project Tracker
+**Last updated: 24 December 2026**
 
-00_admin/planning/SafeSlot-PF_Full_Plan_and_Progress_Tracker.pdf
+| Milestone | Status |
+|---|---|
+| Project proposal and preliminary architecture | Completed |
+| Development workspace initialization | Completed |
+| FPGA toolchain setup | Verified |
+| FPGA programming interface | Verified |
+| Local licensing and offline synthesis | Verified |
+| Official SoC reference design baseline | Pending |
+| Linux and MSS integration | Pending |
+| SafeSlot-PF accelerator implementation | Pending |
+| Memory protection supervisor | Pending |
+| Fault isolation and recovery | Pending |
+| System-level verification | Pending |
+| Performance evaluation | Pending |
 
-## Current Status
+The development environment has been validated through preliminary
+toolchain and hardware exercises. The actual SafeSlot-PF protection
+and recovery implementation has not yet been completed.
 
-Phase 1: Tools and base design.
+## Verification Strategy
+
+The proposed verification methodology includes:
+
+- Self-checking RTL simulation.
+- AXI protocol and memory boundary verification.
+- Controlled fault injection.
+- FPGA synthesis and static timing analysis.
+- Hardware-software integration testing.
+- Memory integrity and recovery latency measurements.
+- Resource utilization and performance evaluation.
 
 ## Source Licensing
 
 Project source distribution terms are not yet finalized.
-Third-party software retains its original licensing terms.
+Third-party software and intellectual property retain their
+respective licensing and redistribution conditions.

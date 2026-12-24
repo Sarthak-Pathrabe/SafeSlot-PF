@@ -2,44 +2,88 @@
 
 ## D001 - Native Linux development
 
-Date: 9 December 2026
+Decision:
+Use native Ubuntu for the FPGA and embedded software
+development environment.
+
+Rationale:
+Support vendor tools, licensing, hardware programming,
+serial communication and embedded software development.
+
+Status: Adopted.
+
+## D002 - Target hardware platform
 
 Decision:
-Use native Ubuntu for the primary FPGA development flow.
+Use the PolarFire SoC Discovery Kit with the
+MPFS095T-1FCSG325E FPGA device.
 
-Reason:
-Simplify vendor tool installation, licensing, GUI access,
-USB programming and serial communication.
+Rationale:
+Integrate RISC-V processing, FPGA acceleration and shared
+memory within a single SoC platform.
 
-Constraint:
-Existing ASIC Docker environment must remain unchanged.
+Status: Target device and programming interface verified.
 
-## D002 - Permanent workspace
-
-Date: 9 December 2026
+## D003 - Toolchain version policy
 
 Decision:
-Maintain project files under the user-selected SafeSlot-PF
-directory inside Downloads/microchip_project.
+Use explicitly identified tool and reference-design versions.
 
-Reason:
-Adequate storage on the native ext4 filesystem.
+Rationale:
+Improve reproducibility and prevent undocumented
+compatibility changes during development.
 
-## D003 - Tool version policy
+Status: Libero SoC 2026.1 validated.
+Reference-design release selection pending.
 
-Date: 9 December 2026
-
-Decision:
-Use a matched Libero and Discovery reference design release.
-Verify compatibility before installing or upgrading tools.
-
-## D004 - Host memory limitations
-
-Date: 9 December 2026
+## D004 - Resource-aware development
 
 Decision:
-Attempt initial development on the existing system.
-Evaluate swap and build parallelism before large builds.
+Validate individual hardware subsystems before performing
+complete SoC integration.
 
-Limitation:
-Swap cannot replace physical RAM.
+Rationale:
+Reduce debugging complexity and identify toolchain,
+interface and resource constraints independently.
+
+Status: Adopted.
+
+## D005 - Hardware memory isolation architecture
+
+Proposed decision:
+Place a hardware supervisor in the accelerator's AXI
+memory access path.
+
+Rationale:
+Enforce memory access permissions independently of
+software-only job validation.
+
+Status: Proposed; implementation and verification pending.
+
+## D006 - Controlled fault recovery
+
+Proposed decision:
+Block new transactions after a fault, safely drain
+outstanding transactions and permit controlled local
+accelerator recovery.
+
+Rationale:
+Avoid unsafe reset behavior while memory transactions
+remain outstanding.
+
+An unrecoverable downstream stall must leave the
+accelerator isolated.
+
+Status: Proposed; implementation and verification pending.
+
+## D007 - Repository publication policy
+
+Decision:
+Publish project-relevant source code, specifications,
+reproduction instructions and verified evaluation results.
+
+Exclude credentials, proprietary tool installations,
+unrelated experiments and generated vendor artifacts
+without redistribution permission.
+
+Status: Adopted.

@@ -1,24 +1,22 @@
-Tool	Version	Location	Status
-Ubuntu	24.04.4 LTS	Host OS	Detected
-Linux kernel	7.0.0-28-generic	Host OS	Detected
-Git	2.43.0	/usr/bin/git	Detected
-Python	3.12.3	/usr/bin/python3	Detected
-GCC	13.3.0	/usr/bin/gcc	Detected
-G++	13.3.0	/usr/bin/g++	Detected
-Make	4.3	/usr/bin/make	Detected
-CMake	3.28.3	/usr/bin/cmake	Detected
-Verilator	5.020	/usr/bin/verilator	Detected
-Icarus Verilog	Pending	/usr/bin/iverilog	Detected
-GTKWave	Pending	/usr/bin/gtkwave	Detected
-Yosys	0.33	/usr/bin/yosys	Detected
-Docker	29.1.3	/usr/bin/docker	Existing-Unchanged
-Libero SoC	2026.1 planned	Pending	Not-Detected
-QuestaSim ME Pro	Pending	Pending	Not-Verified
-MSS Configurator	Pending	Pending	Not-Verified
-FlashPro Express	Pending	Pending	Not-Detected
-RISC-V GCC	Pending	Pending	Not-Detected
-Device Tree Compiler	Pending	Pending	Not-Detected
-Picocom	Pending	Pending	Not-Detected
-HSS	Pending	Pending	Not-Verified
-Linux target image	Pending	Pending	Not-Verified
-Discovery reference design	v2026.10 planned	Pending	Not-Verified
+Tool	Version	Purpose	Status
+Ubuntu	24.04.4 LTS	Host OS	Operational
+Git	2.43.0	Version control	Verified
+Python	3.12.3	Automation	Available
+GCC	13.3.0	Host compilation	Available
+G++	13.3.0	Simulation compilation	Verified
+Make	4.3	Build automation	Available
+CMake	3.28.3	Build automation	Available
+Libero SoC	2026.1	FPGA development	Verified
+Synplify Pro	Y-2026.03M	RTL synthesis	Verified
+QuestaSim Pro ME	2025.3	RTL simulation	Verified
+Verilator	5.020	RTL verification	Verified
+MSS Configurator	2026.1	MSS configuration	GUI verified; component generation pending
+FlashPro	Integrated with Libero 2026.1	FPGA programming	Verified
+MegaVault	2026.1	Local IP catalog	Verified
+CoreAPB3	4.2.100	APB interconnect	Toolchain validation passed; final IP selection pending
+Device Tree Compiler	1.7.0	Device tree compilation	Installed
+Picocom	3.1	Serial communication	Installed
+RISC-V GCC	Pending	Target software compilation	Pending
+HSS	Pending	Boot firmware	Pending
+Linux target image	Pending	Target operating system	Pending
+Discovery reference design	Pending	Board-specific SoC baseline	Compatibility verification pending

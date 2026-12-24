@@ -53,3 +53,20 @@ license.dat
 *.swp
 *.tmp
 *~
+
+# Evaluator-facing repository policy
+
+# Generated Libero projects and proprietary IP
+/fpga/libero_projects/
+
+# Temporary MSS verification workspace
+/fpga/baseline/mss_tool_check/
+
+# Raw local verification results
+/results/
+
+# Local dependency inventories
+/01_environment/dependencies/
+
+# Personal troubleshooting reference materials
+/docs/troubleshooting/
